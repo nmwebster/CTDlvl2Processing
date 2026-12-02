@@ -64,6 +64,7 @@ path(oldpath,PARAMS.outdir)
 %eval(['! copy ' cruise '.ascii ' cruise '.ascii_orig'])  %pc
 copyfile([PARAMS.outdir '/' cruise '.ascii'],[PARAMS.outdir '/' cruise '.ascii_orig'])  %pc
 
+%keyboard
 
 % COLUMNS OF DATA MATRIX D =  1=CS, 2=PR, 3=T1, 4=S1, 5=Sigt1, 6=FLAG  
 D  = Dpro(:,COLS); % CS PR T1 S1 Sigt1 FLAG  CHECK THESE EACH TIME!!

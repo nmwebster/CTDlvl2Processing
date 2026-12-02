@@ -38,8 +38,6 @@ global D DD cruise COLS HEADER PARAMS
     end
     fclose(fid); 
     
-  %  keyboard 
-
     goodSTNS = unique(D(:,1));
     S2 = [];
     N2 = [];
@@ -63,12 +61,12 @@ global D DD cruise COLS HEADER PARAMS
     STATION_NAME = SN;
     FILE_INSTRUMENT_PLATFORM = FIP;
     STGD = STGD2;
-  
+
 %%%% Note matrix D contains columns 1-CS 2-PR 3-T1 4-S1 5-Sigt1 6-FLAG
 
 %%%% Check to see if we really want to write out files
-        button = questdlg('Save Data ??','Save Data','Yes','No','No');
-        
+        button = questdlg('Save Data ??','Save Data','Yes','No','No');  
+
 if strcmp(button,'Yes') 
         eval(['load ' cruise '.ascii']);
         Dpro = eval([ cruise ';']);
@@ -142,7 +140,17 @@ if strcmp(button,'Yes')
    
     fprintf(fid2,'%s \r\n','Year, Month, Day, Hour, Minute, Second, Bottom Depth [m], Longitude [deg], Latitude [deg], Station Number, Pressure Digiquartz [db], Depth [m], Temperature [ITS-90 deg C], Temp2 [ITS-90 deg C], Conductivity [S/m], Cond2 [S/m], V0 [V], V1 [V], V2 [V], V3 [V], V4 [V], V5 [V], V6 [V], V7 [V], Fluorescence [mg/m^3], Beam Attenuation [1/m], Beam Transmission [%], Oxygen [umol/kg], Oxy2 [umol/kg], PAR, Alt [m], JD, Salinity [PSU], Sal2 [PSU], Density [sigma-t kg/m^3], Den2 [sigma-t kg/m^3], flag');
 
+    
 %%%% Write out ASCII and PROCESSED ASCII Files
+
+            [m,n] = size(STGD); % if lon/lat are in degrees minutes...
+            if n == 12,
+                STGD(:,2) = STGD(:,2)+STGD(:,3)/60;
+                STGD(:,4) = STGD(:,4)+STGD(:,5)/60;
+                STGD = STGD(:,[1 2 4 6:end]);
+                STGD(:,2) = -STGD(:,2);
+            end
+    
           NC = NaN*ones(size(Dpro(:,1)));
           Dtemp = [NC NC NC NC NC NC NC NC NC Dpro];
           for in = 1:length(STGD(:,1))
